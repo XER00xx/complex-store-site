@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MAISON LUXURY — Haute Couture & Accessories</title>
+  <meta name="description" content="Kolekcja premium inspirowana włoskim rzemiosłem i elegancją najwyższej klasy.">
+  <link rel="stylesheet" href="luxury.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <script defer src="shop.js"></script>
+</head>
+<body data-page="home">
+  <!-- Navigation Header -->
+  <header class="header" data-header>
+    <div class="header-top">
+      <div class="header-announcement">
+        Consegna elegante in 24-48 ore | Reso gratuito entro 30 giorni
+      </div>
+    </div>
+
+    <div class="header-main">
+      <a class="logo" href="index.html">
+        <span class="logo-text">MAISON</span>
+        <span class="logo-sub">Luxury</span>
+      </a>
+
+      <nav class="nav-main">
+        <a href="shop.html">Kolekcja</a>
+        <a href="#" class="submenu-trigger">Kategorie ▼</a>
+        <a href="shop.html?category=ubrania">Odzież</a>
+        <a href="shop.html?category=akcesoria">Akcesoria</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="user-section" data-user-section>
+          <button class="icon-btn" title="Szukaj">🔍</button>
+          <a href="login.html" class="header-link" data-profile-link>Konto</a>
+          <a href="cart.html" class="cart-link" data-cart-link>
+            Koszyk
+            <span class="cart-badge" data-cart-count>0</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1 class="hero-title">Eredità di Eleganza</h1>
+        <p class="hero-subtitle">Odkryj kolekcję tworzoną z precyzją i pasją od pokoleń.</p>
+        <a href="shop.html" class="btn btn-primary lg">Przeglądaj kolekcję</a>
+      </div>
+      <div class="hero-visual">
+        <div class="background-gradient gradient-1"></div>
+      </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="featured" id="featured">
+      <div class="container">
+        <div class="section-header">
+          <h2>Kolekcja Wyróżniona</h2>
+          <p>Selekcja najnieprzeciętniejszych projektów z tej sezonu</p>
+        </div>
+
+        <div class="products-showcase">
+          <!-- Product cards will be rendered here by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- USP Section -->
+    <section class="usp">
+      <div class="container">
+        <div class="usp-grid">
+          <article class="usp-card">
+            <h3>Rzemiosło Włoskie</h3>
+            <p>Każdy produkt jest wytwarzany w Mediolanie z użyciem tradycyjnych technik.</p>
+          </article>
+          <article class="usp-card">
+            <h3>Materiały Premium</h3>
+            <p>Selekcjonujemy jedynie najwyższej klasy skóry toskańskie i jedwabie.</p>
+          </article>
+          <article class="usp-card">
+            <h3>Gwarancja Dowoności</h3>
+            <p>Każda pozycja posiada certyfikat autentyczności i gwarancję na 5 lat.</p>
+          </article>
+          <article class="usp-card">
+            <h3>Dostawa Elegancka</h3>
+            <p>Bezpłatna dostawa oraz bezpłatny zwrot w ciągu 30 dni.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+      <div class="container narrow">
+        <h2>Bądź na Bieżąco</h2>
+        <p>Pierwsze informacje o nowych kolekcjach, premierach i ekskluzywnych ofertach.</p>
+        <form class="newsletter-form" data-newsletter>
+          <input type="email" name="email" placeholder="Twój adres e-mail" required>
+          <button type="submit" class="btn btn-outline">Zapisz się</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Obsługa Klienta</h4>
+          <ul>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="returns.html">Powroty i Wymiany</a></li>
+            <li><a href="#">Śledzenie Zamówienia</a></li>
+            <li><a href="#">Kontakt</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>O Nas</h4>
+          <ul>
+            <li><a href="#">Nasza Historia</a></li>
+            <li><a href="#">Artykuły Presji</a></li>
+            <li><a href="#">Kariera</a></li>
+            <li><a href="#">Wspólnota</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Polityka</h4>
+          <ul>
+            <li><a href="privacy.html">Prywatność</a></li>
+            <li><a href="terms.html">Regulamin</a></li>
+            <li><a href="returns.html">Polityka Zwrotów</a></li>
+            <li><a href="#">Ciasteczka</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Społeczność</h4>
+          <ul>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">Pinterest</a></li>
+            <li><a href="#">TikTok</a></li>
+            <li><a href="#">Newsletter</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 MAISON Luxury. Wszelkie prawa zastrzeżone.</p>
+        <div class="payment-methods">
+          Visa | Mastercard | PayPal | Apple Pay
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Product Modal -->
+  <div class="modal" data-product-modal>
+    <div class="modal-backdrop" data-modal-close></div>
+    <div class="modal-card">
+      <button class="modal-close" data-modal-close>✕</button>
+      <div class="modal-body">
+        <div class="modal-visual" data-modal-image></div>
+        <div class="modal-content">
+          <p class="product-tag" data-modal-tag></p>
+          <h2 data-modal-title></h2>
+          <p class="product-price" data-modal-price></p>
+          <p class="product-description" data-modal-description></p>
+          
+          <div class="product-options">
+            <label>
+              <span>Rozmiar</span>
+              <select data-modal-size>
+                <option value="">Wybierz rozmiar</option>
+                <option value="XS">XS</option>
+                <option value="S">S</option>
+                <option value="M">M</option>
+                <option value="L">L</option>
+                <option value="XL">XL</option>
+              </select>
+            </label>
+            <label>
+              <span>Kolor</span>
+              <select data-modal-color>
+                <option value="">Wybierz kolor</option>
+                <option value="Czarny">Czarny</option>
+                <option value="Beż">Beż</option>
+                <option value="Biały">Biały</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="product-qty">
+            <label>Ilość</label>
+            <div class="qty-control">
+              <button type="button" data-qty-minus>−</button>
+              <input type="number" value="1" min="1" data-qty-input>
+              <button type="button" data-qty-plus>+</button>
+            </div>
+          </div>
+
+          <button class="btn btn-primary full-width" data-modal-add-cart>Dodaj do koszyka — <span data-modal-total>0 zł</span></button>
+          <button class="btn btn-outline full-width" data-modal-close>Anuluj</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

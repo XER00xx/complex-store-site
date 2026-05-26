@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Koszyk | MAISON Luxury</title>
+  <meta name="description" content="Twój koszyk zakupów.">
+  <link rel="stylesheet" href="luxury.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <script defer src="shop.js"></script>
+  <style>
+    .cart-container {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 40px;
+      padding: 60px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .cart-items-list {
+      display: grid;
+      gap: 20px;
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+    }
+
+    .cart-item-details {
+      display: grid;
+      gap: 8px;
+    }
+
+    .cart-item-title {
+      font-weight: 600;
+    }
+
+    .cart-item-spec {
+      font-size: 0.9rem;
+      color: var(--text-light);
+    }
+
+    .cart-item-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .qty-mini {
+      display: flex;
+      gap: 4px;
+      border: 1px solid var(--border);
+      padding: 4px;
+    }
+
+    .qty-mini button {
+      width: 24px;
+      height: 24px;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .qty-mini input {
+      width: 30px;
+      border: none;
+      text-align: center;
+      padding: 0;
+    }
+
+    .cart-summary-box {
+      position: sticky;
+      top: 100px;
+      padding: 30px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      height: fit-content;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+    }
+
+    .summary-row.total {
+      font-size: 1.3rem;
+      font-weight: 600;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .empty-cart {
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .empty-cart h2 {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 768px) {
+      .cart-container {
+        grid-template-columns: 1fr;
+      }
+
+      .cart-summary-box {
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body data-page="cart">
+  <!-- Navigation Header -->
+  <header class="header">
+    <div class="header-top">
+      Consegna elegante in 24-48 ore | Reso gratuito entro 30 giorni
+    </div>
+
+    <div class="header-main">
+      <a class="logo" href="index.html">
+        <span class="logo-text">MAISON</span>
+        <span class="logo-sub">Luxury</span>
+      </a>
+
+      <nav class="nav-main">
+        <a href="index.html">Strona główna</a>
+        <a href="shop.html">Kolekcja</a>
+        <a href="faq.html">Pomoc</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="user-section">
+          <a href="login.html" class="header-link" data-profile-link>Konto</a>
+          <a href="cart.html" class="cart-link">
+            Koszyk
+            <span class="cart-badge" data-cart-count>0</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container narrow">
+      <h1 style="margin-top: 40px;">Twój Koszyk</h1>
+    </div>
+
+    <div class="cart-container" data-cart-container>
+      <div>
+        <div class="cart-items-list" data-cart-items></div>
+      </div>
+
+      <div class="cart-summary-box">
+        <div class="summary-row">
+          <span>Produkty</span>
+          <span data-summary-subtotal>0 zł</span>
+        </div>
+        <div class="summary-row">
+          <span>Dostawa</span>
+          <span data-summary-shipping>Bezpłatnie</span>
+        </div>
+        <div class="summary-row">
+          <span>Podatek VAT</span>
+          <span data-summary-tax>0 zł</span>
+        </div>
+        <div class="summary-row total">
+          <span>Razem</span>
+          <span data-summary-total>0 zł</span>
+        </div>
+
+        <a href="checkout.html" class="btn btn-primary full-width" style="margin-top: 20px;">Przejdź do kasy</a>
+        <a href="shop.html" class="btn btn-outline full-width" style="margin-top: 10px;">Kontynuuj zakupy</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Obsługa Klienta</h4>
+          <ul>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="returns.html">Powroty i Wymiany</a></li>
+            <li><a href="#">Śledzenie Zamówienia</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>O Nas</h4>
+          <ul>
+            <li><a href="#">Nasza Historia</a></li>
+            <li><a href="#">Kariera</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Polityka</h4>
+          <ul>
+            <li><a href="privacy.html">Prywatność</a></li>
+            <li><a href="terms.html">Regulamin</a></li>
+            <li><a href="returns.html">Polityka Zwrotów</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 MAISON Luxury.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function renderCart() {
+      const container = document.querySelector('[data-cart-items]');
+      if (!container) return;
+
+      try {
+        const raw = localStorage.getItem('maison-cart');
+        const items = raw ? JSON.parse(raw) : [];
+
+        if (!items.length) {
+          document.querySelector('[data-cart-container]').innerHTML = `
+            <div class="empty-cart" style="grid-column: 1/-1;">
+              <h2>Koszyk jest pusty</h2>
+              <p>Dodaj produkty z naszej kolekcji.</p>
+              <a href="shop.html" class="btn btn-primary" style="margin-top: 20px;">Przeglądaj produkty</a>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = '';
+        let subtotal = 0;
+
+        items.forEach(item => {
+          subtotal += item.price * item.quantity;
+
+          const el = document.createElement('div');
+          el.className = 'cart-item';
+          el.innerHTML = `
+            <div class="cart-item-details">
+              <div class="cart-item-title">${item.name}</div>
+              <div class="cart-item-spec">Rozmiar: ${item.size} | Kolor: ${item.color}</div>
+              <div class="cart-item-spec">${new Intl.NumberFormat('pl-PL', { style: 'currency', currency: 'PLN' }).format(item.price)} × ${item.quantity}</div>
+            </div>
+            <div class="cart-item-actions">
+              <div class="qty-mini">
+                <button type="button" data-qty-btn="minus" data-key="${item.key}">−</button>
+                <input type="number" value="${item.quantity}" readonly>
+                <button type="button" data-qty-btn="plus" data-key="${item.key}">+</button>
+              </div>
+              <button type="button" data-remove-btn="${item.key}" style="margin-left: 10px;">✕</button>
+              <div style="min-width: 80px; text-align: right;">
+                ${new Intl.NumberFormat('pl-PL', { style: 'currency', currency: 'PLN' }).format(item.price * item.quantity)}
+              </div>
+            </div>
+          `;
+
+          container.appendChild(el);
+        });
+
+        const tax = Math.round(subtotal * 0.23);
+        const total = subtotal + tax;
+
+        document.querySelector('[data-summary-subtotal]').textContent = new Intl.NumberFormat('pl-PL', { style: 'currency', currency: 'PLN' }).format(subtotal);
+        document.querySelector('[data-summary-tax]').textContent = new Intl.NumberFormat('pl-PL', { style: 'currency', currency: 'PLN' }).format(tax);
+        document.querySelector('[data-summary-total]').textContent = new Intl.NumberFormat('pl-PL', { style: 'currency', currency: 'PLN' }).format(total);
+        document.querySelector('[data-cart-count]').textContent = items.reduce((s, i) => s + i.quantity, 0);
+
+        // Event listeners
+        document.querySelectorAll('[data-qty-btn]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const key = btn.dataset.key;
+            const item = items.find(i => i.key === key);
+            if (!item) return;
+            if (btn.dataset.qtyBtn === 'minus') item.quantity = Math.max(1, item.quantity - 1);
+            else item.quantity += 1;
+            localStorage.setItem('maison-cart', JSON.stringify(items));
+            renderCart();
+          });
+        });
+
+        document.querySelectorAll('[data-remove-btn]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const key = btn.dataset.removeBtn;
+            const filtered = items.filter(i => i.key !== key);
+            localStorage.setItem('maison-cart', JSON.stringify(filtered));
+            renderCart();
+          });
+        });
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', renderCart);
+  </script>
+</body>
+</html>

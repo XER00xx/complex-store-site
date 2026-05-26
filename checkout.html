@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finalizacja Zamówienia | MAISON Luxury</title>
+  <link rel="stylesheet" href="luxury.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    .checkout-wrapper {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 40px;
+      padding: 60px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .checkout-form {
+      display: grid;
+      gap: 30px;
+    }
+
+    .form-section {
+      display: grid;
+      gap: 20px;
+      padding-bottom: 30px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .form-section h2 {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+    }
+
+    .form-group {
+      display: grid;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 0.9rem;
+      color: var(--text-light);
+      font-weight: 500;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 12px 14px;
+      border-radius: 2px;
+      border: 1px solid var(--border);
+    }
+
+    .checkbox-group {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .checkbox-group input {
+      width: auto;
+    }
+
+    .payment-methods {
+      display: grid;
+      gap: 12px;
+    }
+
+    .payment-option {
+      padding: 16px;
+      border: 2px solid var(--border);
+      border-radius: 2px;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .payment-option:hover {
+      border-color: var(--accent);
+      background: rgba(212, 175, 55, 0.05);
+    }
+
+    .payment-option input {
+      width: auto;
+      cursor: pointer;
+    }
+
+    .payment-option.selected {
+      border-color: var(--accent);
+      background: rgba(212, 175, 55, 0.1);
+    }
+
+    .order-summary {
+      position: sticky;
+      top: 100px;
+      padding: 30px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      height: fit-content;
+    }
+
+    .order-items {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .order-item {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+    }
+
+    .order-item-name {
+      max-width: 200px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+    }
+
+    .summary-row.total {
+      font-size: 1.2rem;
+      font-weight: 600;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .promo-code {
+      display: flex;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .promo-code input {
+      flex: 1;
+    }
+
+    .promo-code button {
+      padding: 10px 14px;
+    }
+
+    @media (max-width: 768px) {
+      .checkout-wrapper {
+        grid-template-columns: 1fr;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .order-summary {
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body data-page="checkout">
+  <!-- Navigation Header -->
+  <header class="header">
+    <div class="header-top">
+      Consegna elegante in 24-48 ore | Reso gratuito entro 30 giorni
+    </div>
+
+    <div class="header-main">
+      <a class="logo" href="index.html">
+        <span class="logo-text">MAISON</span>
+        <span class="logo-sub">Luxury</span>
+      </a>
+
+      <nav class="nav-main">
+        <a href="index.html">Strona główna</a>
+        <a href="shop.html">Kolekcja</a>
+        <a href="cart.html">Koszyk</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="user-section">
+          <a href="login.html" class="header-link">Konto</a>
+          <a href="cart.html" class="cart-link">
+            Koszyk
+            <span class="cart-badge" data-cart-count>0</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="checkout-wrapper">
+      <form class="checkout-form" data-checkout-form>
+        <!-- Contact Section -->
+        <div class="form-section">
+          <h2>Kontakt</h2>
+          <div class="form-group">
+            <label>Adres e-mail</label>
+            <input type="email" name="email" required>
+          </div>
+          <div class="form-group">
+            <label>Numer telefonu</label>
+            <input type="tel" name="phone" required>
+          </div>
+        </div>
+
+        <!-- Shipping Address -->
+        <div class="form-section">
+          <h2>Adres dostawy</h2>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Imię</label>
+              <input type="text" name="firstName" required>
+            </div>
+            <div class="form-group">
+              <label>Nazwisko</label>
+              <input type="text" name="lastName" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Adres</label>
+            <input type="text" name="address" required>
+          </div>
+          <div class="form-group">
+            <label>Mieszkanie / Numer budynku</label>
+            <input type="text" name="apartment">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Miasto</label>
+              <input type="text" name="city" required>
+            </div>
+            <div class="form-group">
+              <label>Kod pocztowy</label>
+              <input type="text" name="zipCode" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Kraj</label>
+            <select name="country" required>
+              <option value="">Wybierz kraj</option>
+              <option value="PL">Polska</option>
+              <option value="DE">Niemcy</option>
+              <option value="FR">Francja</option>
+              <option value="IT">Włochy</option>
+              <option value="ES">Hiszpania</option>
+              <option value="GB">Wielka Brytania</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Shipping Method -->
+        <div class="form-section">
+          <h2>Metoda dostawy</h2>
+          <div class="payment-methods">
+            <label class="payment-option selected">
+              <input type="radio" name="shipping" value="standard" checked>
+              <div>
+                <div style="font-weight: 600;">Standardowa (24-48h)</div>
+                <div style="font-size: 0.85rem; color: var(--text-light);">Bezpłatnie na terenie Polski</div>
+              </div>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="shipping" value="express">
+              <div>
+                <div style="font-weight: 600;">Ekspresowa (12-24h)</div>
+                <div style="font-size: 0.85rem; color: var(--text-light);">89 zł</div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Payment Method -->
+        <div class="form-section">
+          <h2>Sposób płatności</h2>
+          <div class="payment-methods">
+            <label class="payment-option selected">
+              <input type="radio" name="payment" value="card" checked>
+              <div>
+                <div style="font-weight: 600;">Karta kredytowa / debetowa</div>
+                <div style="font-size: 0.85rem; color: var(--text-light);">Visa, Mastercard, American Express</div>
+              </div>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="payment" value="bank">
+              <div>
+                <div style="font-weight: 600;">Przelew bankowy</div>
+                <div style="font-size: 0.85rem; color: var(--text-light);">Szybky transfer lub tradycyjny przelew</div>
+              </div>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="payment" value="paypal">
+              <div>
+                <div style="font-weight: 600;">PayPal</div>
+                <div style="font-size: 0.85rem; color: var(--text-light);">Bezpieczna płatność przez PayPal</div>
+              </div>
+            </label>
+          </div>
+
+          <div class="form-group" style="margin-top: 20px;">
+            <textarea name="notes" placeholder="Notatki do zamówienia (opcjonalne)" rows="3"></textarea>
+          </div>
+        </div>
+
+        <!-- Terms -->
+        <div class="form-section" style="border-bottom: none;">
+          <div class="checkbox-group">
+            <input type="checkbox" name="terms" required>
+            <label>Akceptuję <a href="terms.html" target="_blank">regulamin</a> i <a href="privacy.html" target="_blank">politykę prywatności</a></label>
+          </div>
+          <div class="checkbox-group">
+            <input type="checkbox" name="newsletter">
+            <label>Chcę otrzymywać informacje o promocjach i nowościach</label>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary full-width" style="padding: 16px;">Sfinalizuj zamówienie</button>
+      </form>
+
+      <!-- Order Summary -->
+      <div class="order-summary" data-order-summary>
+        <h2 style="font-size: 1.3rem; margin-bottom: 20px;">Podsumowanie zamówienia</h2>
+        <div class="order-items" data-order-items></div>
+
+        <div class="summary-row">
+          <span>Produkty</span>
+          <span data-order-subtotal>0 zł</span>
+        </div>
+        <div class="summary-row">
+          <span>Dostawa</span>
+          <span data-order-shipping>Bezpłatnie</span>
+        </div>
+        <div class="summary-row">
+          <span>Podatek VAT</span>
+          <span data-order-tax>0 zł</span>
+        </div>
+        <div class="summary-row total">
+          <span>Razem</span>
+          <span data-order-total>0 zł</span>
+        </div>
+
+        <div class="promo-code">
+          <input type="text" placeholder="Kod promocyjny" data-promo-input>
+          <button type="button" class="btn btn-outline">Zastosuj</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Obsługa Klienta</h4>
+          <ul>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="returns.html">Powroty</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Polityka</h4>
+          <ul>
+            <li><a href="privacy.html">Prywatność</a></li>
+            <li><a href="terms.html">Regulamin</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 MAISON Luxury.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function renderCheckout() {
+      try {
+        const raw = localStorage.getItem('maison-cart');
+        const items = raw ? JSON.parse(raw) : [];
+
+        const itemsContainer = document.querySelector('[data-order-items]');
+        itemsContainer.innerHTML = '';
+
+        let subtotal = 0;
+        items.forEach(item => {
+          subtotal += item.price * item.quantity;
+          const el = document.createElement('div');
+          el.className = 'order-item';
+          el.innerHTML = `
+            <span class="order-item-name">${item.name}</span>
+            <span>${item.quantity}×</span>
+            <span>${new Intl.NumberFormat('pl-PL', { style: 'currency', currency: 'PLN' }).format(item.price * item.quantity)}</span>
+          `;
+          itemsContainer.appendChild(el);
+        });
+
+        const tax = Math.round(subtotal * 0.23);
+        const total = subtotal + tax;
+
+        document.querySelector('[data-order-subtotal]').textContent = new Intl.NumberFormat('pl-PL', { style: 'currency', currency: 'PLN' }).format(subtotal);
+        document.querySelector('[data-order-tax]').textContent = new Intl.NumberFormat('pl-PL', { style: 'currency', currency: 'PLN' }).format(tax);
+        document.querySelector('[data-order-total]').textContent = new Intl.NumberFormat('pl-PL', { style: 'currency', currency: 'PLN' }).format(total);
+        document.querySelector('[data-cart-count]').textContent = items.reduce((s, i) => s + i.quantity, 0);
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', renderCheckout);
+
+    document.querySelector('[data-checkout-form]')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      const order = {
+        email: formData.get('email'),
+        name: `${formData.get('firstName')} ${formData.get('lastName')}`,
+        address: formData.get('address'),
+        city: formData.get('city'),
+        zipCode: formData.get('zipCode'),
+        country: formData.get('country'),
+        payment: formData.get('payment'),
+        shipping: formData.get('shipping'),
+        createdAt: new Date().toISOString(),
+      };
+      
+      // Save order to localStorage
+      const orders = JSON.parse(localStorage.getItem('maison-orders') || '[]');
+      orders.push(order);
+      localStorage.setItem('maison-orders', JSON.stringify(orders));
+      localStorage.setItem('maison-cart', JSON.stringify([]));
+
+      alert(`Dziękuję za zamówienie!\n\nNumer zamówienia: ${Date.now()}\n\nPotwierdzenie zostało wysłane na: ${order.email}`);
+      window.location.href = 'index.html';
+    });
+  </script>
+</body>
+</html>

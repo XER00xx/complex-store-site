@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kolekcja | MAISON Luxury</title>
+  <meta name="description" content="Przeglądaj pełną kolekcję produktów premium.">
+  <link rel="stylesheet" href="luxury.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <script defer src="shop.js"></script>
+</head>
+<body data-page="shop">
+  <!-- Navigation Header -->
+  <header class="header" data-header>
+    <div class="header-top">
+      Consegna elegante in 24-48 ore | Reso gratuito entro 30 giorni
+    </div>
+
+    <div class="header-main">
+      <a class="logo" href="index.html">
+        <span class="logo-text">MAISON</span>
+        <span class="logo-sub">Luxury</span>
+      </a>
+
+      <nav class="nav-main">
+        <a href="index.html">Strona główna</a>
+        <a href="shop.html">Kolekcja</a>
+        <a href="faq.html">Pomoc</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="user-section">
+          <a href="login.html" class="header-link" data-profile-link>Konto</a>
+          <a href="cart.html" class="cart-link" data-cart-link>
+            Koszyk
+            <span class="cart-badge" data-cart-count>0</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="shop-main">
+    <div class="container">
+      <div class="shop-header">
+        <h1>Kolekcja Kompletna</h1>
+        <p>Odkryj nasze najnowsze projekty i klasyki kolekcji.</p>
+      </div>
+
+      <div class="shop-layout">
+        <aside class="shop-sidebar">
+          <div class="filter-group">
+            <h3>Kategoria</h3>
+            <label><input type="checkbox" value="ubrania" data-filter="category"> Odzież</label>
+            <label><input type="checkbox" value="akcesoria" data-filter="category"> Akcesoria</label>
+            <label><input type="checkbox" value="obuwie" data-filter="category"> Obuwie</label>
+          </div>
+
+          <div class="filter-group">
+            <h3>Cena</h3>
+            <label><input type="checkbox" value="0-2000" data-filter="price"> Do 2000 zł</label>
+            <label><input type="checkbox" value="2000-5000" data-filter="price"> 2000 - 5000 zł</label>
+            <label><input type="checkbox" value="5000+" data-filter="price"> Powyżej 5000 zł</label>
+          </div>
+
+          <div class="filter-group">
+            <h3>Kolor</h3>
+            <label><input type="checkbox" value="czarny" data-filter="color"> Czarny</label>
+            <label><input type="checkbox" value="bez" data-filter="color"> Beż</label>
+            <label><input type="checkbox" value="bialy" data-filter="color"> Biały</label>
+          </div>
+
+          <div class="filter-group">
+            <h3>Dostępność</h3>
+            <label><input type="checkbox" value="dostepne" data-filter="stock"> Dostępne</label>
+          </div>
+
+          <button class="btn btn-outline full-width" data-reset-filters>Resetuj Filtry</button>
+        </aside>
+
+        <section class="shop-grid">
+          <div class="grid-toolbar">
+            <div class="grid-info">
+              <span data-product-count>0</span> produktów
+            </div>
+            <select data-sort-by>
+              <option value="newest">Najnowsze</option>
+              <option value="price-asc">Cena: od najtańszych</option>
+              <option value="price-desc">Cena: od najdroższych</option>
+              <option value="popular">Popularne</option>
+            </select>
+          </div>
+
+          <div class="products-grid" data-products-grid></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Obsługa Klienta</h4>
+          <ul>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="returns.html">Powroty i Wymiany</a></li>
+            <li><a href="#">Śledzenie Zamówienia</a></li>
+            <li><a href="#">Kontakt</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>O Nas</h4>
+          <ul>
+            <li><a href="#">Nasza Historia</a></li>
+            <li><a href="#">Artykuły Presji</a></li>
+            <li><a href="#">Kariera</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Polityka</h4>
+          <ul>
+            <li><a href="privacy.html">Prywatność</a></li>
+            <li><a href="terms.html">Regulamin</a></li>
+            <li><a href="returns.html">Polityka Zwrotów</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Społeczność</h4>
+          <ul>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">Pinterest</a></li>
+            <li><a href="#">TikTok</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 MAISON Luxury. Wszelkie prawa zastrzeżone.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Product Modal -->
+  <div class="modal" data-product-modal>
+    <div class="modal-backdrop" data-modal-close></div>
+    <div class="modal-card">
+      <button class="modal-close" data-modal-close>✕</button>
+      <div class="modal-body">
+        <div class="modal-visual" data-modal-image></div>
+        <div class="modal-content">
+          <p class="product-tag" data-modal-tag></p>
+          <h2 data-modal-title></h2>
+          <p class="product-price" data-modal-price></p>
+          <p class="product-description" data-modal-description></p>
+          
+          <div class="product-options">
+            <label>
+              <span>Rozmiar</span>
+              <select data-modal-size>
+                <option value="">Wybierz rozmiar</option>
+                <option value="XS">XS</option>
+                <option value="S">S</option>
+                <option value="M">M</option>
+                <option value="L">L</option>
+                <option value="XL">XL</option>
+              </select>
+            </label>
+            <label>
+              <span>Kolor</span>
+              <select data-modal-color>
+                <option value="">Wybierz kolor</option>
+                <option value="Czarny">Czarny</option>
+                <option value="Beż">Beż</option>
+                <option value="Biały">Biały</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="product-qty">
+            <label>Ilość</label>
+            <div class="qty-control">
+              <button type="button" data-qty-minus>−</button>
+              <input type="number" value="1" min="1" data-qty-input>
+              <button type="button" data-qty-plus>+</button>
+            </div>
+          </div>
+
+          <button class="btn btn-primary full-width" data-modal-add-cart>Dodaj do koszyka — <span data-modal-total>0 zł</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

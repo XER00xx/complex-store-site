@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moje Konto | MAISON Luxury</title>
+  <link rel="stylesheet" href="luxury.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    .account-wrapper {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      gap: 40px;
+      padding: 60px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .account-sidebar {
+      display: grid;
+      gap: 8px;
+    }
+
+    .account-nav {
+      padding: 12px 16px;
+      border: none;
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+      border-left: 2px solid transparent;
+      transition: all 0.3s;
+    }
+
+    .account-nav:hover {
+      border-left-color: var(--accent);
+      background: #f5f5f5;
+    }
+
+    .account-nav.active {
+      border-left-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .account-section {
+      display: none;
+    }
+
+    .account-section.active {
+      display: grid;
+      gap: 30px;
+    }
+
+    .section-box {
+      padding: 30px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+    }
+
+    .section-box h2 {
+      margin-bottom: 20px;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .info-row:last-child {
+      border: none;
+    }
+
+    .order-card {
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+    }
+
+    .order-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .order-status {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 2px;
+      background: #e8f5e9;
+      color: #2e7d32;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--text-light);
+      font-weight: 500;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 2px;
+      border: 1px solid var(--border);
+    }
+
+    @media (max-width: 768px) {
+      .account-wrapper {
+        grid-template-columns: 1fr;
+      }
+
+      .account-sidebar {
+        display: flex;
+        gap: 0;
+        overflow-x: auto;
+      }
+    }
+  </style>
+</head>
+<body data-page="account">
+  <header class="header">
+    <div class="header-top">
+      Consegna elegante in 24-48 ore | Reso gratuito entro 30 giorni
+    </div>
+
+    <div class="header-main">
+      <a class="logo" href="index.html">
+        <span class="logo-text">MAISON</span>
+        <span class="logo-sub">Luxury</span>
+      </a>
+
+      <nav class="nav-main">
+        <a href="index.html">Strona główna</a>
+        <a href="shop.html">Kolekcja</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="user-section">
+          <a href="cart.html" class="cart-link">
+            Koszyk
+            <span class="cart-badge" data-cart-count>0</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="account-wrapper">
+      <aside class="account-sidebar">
+        <button class="account-nav active" data-tab="profile">Profil</button>
+        <button class="account-nav" data-tab="orders">Zamówienia</button>
+        <button class="account-nav" data-tab="settings">Ustawienia</button>
+        <button class="account-nav" data-tab="logout" style="margin-top: 12px; color: var(--accent);">Wyloguj się</button>
+      </aside>
+
+      <div class="account-content">
+        <!-- Profile Section -->
+        <div class="account-section active" data-section="profile">
+          <h1>Mój Profil</h1>
+
+          <div class="section-box">
+            <h2>Informacje osobowe</h2>
+            <div class="info-row">
+              <span>Nazwa</span>
+              <strong data-user-name>—</strong>
+            </div>
+            <div class="info-row">
+              <span>Email</span>
+              <strong data-user-email>—</strong>
+            </div>
+            <div class="info-row">
+              <span>Raczej zalogowany</span>
+              <strong data-user-joined>—</strong>
+            </div>
+          </div>
+
+          <div class="section-box">
+            <h2>Edytuj profil</h2>
+            <form data-profile-form>
+              <div class="form-group">
+                <label>Imię</label>
+                <input type="text" name="firstName" value="">
+              </div>
+              <div class="form-group">
+                <label>Nazwisko</label>
+                <input type="text" name="lastName" value="">
+              </div>
+              <div class="form-group">
+                <label>Numer telefonu</label>
+                <input type="tel" name="phone" value="">
+              </div>
+              <button type="submit" class="btn btn-primary">Zapisz zmiany</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Orders Section -->
+        <div class="account-section" data-section="orders">
+          <h1>Moje Zamówienia</h1>
+
+          <div data-orders-list></div>
+        </div>
+
+        <!-- Settings Section -->
+        <div class="account-section" data-section="settings">
+          <h1>Ustawienia Konta</h1>
+
+          <div class="section-box">
+            <h2>Opcje Komunikacji</h2>
+            <label style="display: flex; gap: 12px; margin-bottom: 16px;">
+              <input type="checkbox" name="newsletter">
+              Chcę otrzymywać powiadomienia o promocjach
+            </label>
+            <label style="display: flex; gap: 12px;">
+              <input type="checkbox" name="notifications">
+              Powiadomienia e-mail o zmianach zamówienia
+            </label>
+          </div>
+
+          <div class="section-box">
+            <h2>Bezpieczeństwo</h2>
+            <p style="color: var(--text-light); margin-bottom: 16px;">Zmień hasło do swojego konta.</p>
+            <div class="form-group">
+              <label>Stare hasło</label>
+              <input type="password" name="oldPassword">
+            </div>
+            <div class="form-group">
+              <label>Nowe hasło</label>
+              <input type="password" name="newPassword">
+            </div>
+            <button class="btn btn-primary">Zmień hasło</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Obsługa Klienta</h4>
+          <ul>
+            <li><a href="faq.html">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Polityka</h4>
+          <ul>
+            <li><a href="privacy.html">Prywatność</a></li>
+            <li><a href="terms.html">Regulamin</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 MAISON Luxury.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="shop.js"></script>
+  <script>
+    function loadProfile() {
+      try {
+        const user = JSON.parse(localStorage.getItem('maison-user'));
+        if (!user) {
+          alert('Zaloguj się najpierw');
+          window.location.href = 'login.html';
+          return;
+        }
+
+        document.querySelector('[data-user-name]').textContent = user.name || '—';
+        document.querySelector('[data-user-email]').textContent = user.email || '—';
+        document.querySelector('[data-user-joined]').textContent = 'Dzisiaj';
+
+        const orders = JSON.parse(localStorage.getItem('maison-orders') || '[]');
+        const ordersList = document.querySelector('[data-orders-list]');
+        
+        if (!orders.length) {
+          ordersList.innerHTML = '<p style="color: var(--text-light);">Nie masz żadnych zamówień</p>';
+          return;
+        }
+
+        ordersList.innerHTML = orders.map((order, idx) => `
+          <div class="order-card">
+            <div class="order-header">
+              <div>
+                <div style="font-weight: 600;">Zamówienie #${idx + 1}</div>
+                <div style="font-size: 0.85rem; color: var(--text-light);">${new Date(order.createdAt).toLocaleDateString('pl-PL')}</div>
+              </div>
+              <div class="order-status">Zrealizowane</div>
+            </div>
+            <div style="display: grid; gap: 8px; font-size: 0.9rem;">
+              <div><strong>${order.name}</strong></div>
+              <div>${order.address}, ${order.zipCode} ${order.city}</div>
+              <div>Płatność: ${order.payment}</div>
+            </div>
+          </div>
+        `).join('');
+      } catch (e) {
+        console.error(e);
+        window.location.href = 'login.html';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadProfile();
+
+      document.querySelectorAll('[data-tab]').forEach(tab => {
+        tab.addEventListener('click', () => {
+          const tabName = tab.dataset.tab;
+          
+          if (tabName === 'logout') {
+            localStorage.removeItem('maison-user');
+            alert('Wylogowano');
+            window.location.href = 'index.html';
+            return;
+          }
+
+          document.querySelectorAll('.account-nav').forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+
+          document.querySelectorAll('[data-section]').forEach(s => s.classList.remove('active'));
+          document.querySelector(`[data-section="${tabName}"]`)?.classList.add('active');
+        });
+      });
+    });
+  </script>
+</body>
+</html>

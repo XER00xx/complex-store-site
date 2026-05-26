@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logowanie | MAISON Luxury</title>
+  <link rel="stylesheet" href="luxury.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    .auth-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: calc(100vh - 200px);
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 80px 20px;
+    }
+
+    .auth-box {
+      max-width: 400px;
+      justify-self: center;
+      align-self: center;
+    }
+
+    .auth-box h1 {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    .auth-box p {
+      color: var(--text-light);
+      margin-bottom: 30px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: var(--text-light);
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 2px;
+      border: 1px solid var(--border);
+    }
+
+    .auth-links {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      margin: 20px 0;
+    }
+
+    .auth-links a {
+      color: var(--accent);
+    }
+
+    .divider {
+      text-align: center;
+      margin: 30px 0;
+      color: var(--text-light);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      .auth-container {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+    }
+  </style>
+</head>
+<body data-page="login">
+  <!-- Navigation Header -->
+  <header class="header">
+    <div class="header-top">
+      Consegna elegante in 24-48 ore | Reso gratuito entro 30 giorni
+    </div>
+
+    <div class="header-main">
+      <a class="logo" href="index.html">
+        <span class="logo-text">MAISON</span>
+        <span class="logo-sub">Luxury</span>
+      </a>
+
+      <nav class="nav-main">
+        <a href="index.html">Strona główna</a>
+        <a href="shop.html">Kolekcja</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="user-section">
+          <a href="cart.html" class="cart-link">
+            Koszyk
+            <span class="cart-badge" data-cart-count>0</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="auth-container">
+      <div class="auth-box">
+        <h1>Zaloguj się</h1>
+        <p>Wejdź na swoje konto MAISON</p>
+
+        <form data-login-form>
+          <div class="form-group">
+            <label>Adres e-mail</label>
+            <input type="email" name="email" required>
+          </div>
+
+          <div class="form-group">
+            <label>Hasło</label>
+            <input type="password" name="password" required>
+          </div>
+
+          <div class="auth-links">
+            <label><input type="checkbox"> Pamiętaj mnie</label>
+            <a href="#">Zapomniałeś hasła?</a>
+          </div>
+
+          <button type="submit" class="btn btn-primary full-width">Zaloguj się</button>
+        </form>
+
+        <div class="divider">lub</div>
+
+        <p style="text-align: center; color: var(--text-light); margin-bottom: 20px;">
+          Nie masz konta? <a href="account.html" style="color: var(--accent);">Utwórz nowe</a>
+        </p>
+      </div>
+
+      <div class="auth-box">
+        <h2 style="font-size: 1.6rem; margin-bottom: 20px;">Korzyści z konta</h2>
+        <ul style="list-style: none; padding: 0; display: grid; gap: 16px;">
+          <li>✓ Szybsza realizacja zamówienia</li>
+          <li>✓ Przechowywanie danych dostawy</li>
+          <li>✓ Historia zamówień i śledze</li>
+          <li>✓ Dostęp do ekskluzywnychOfert</li>
+          <li>✓ Zarządzanie ulubionymi produktami</li>
+          <li>✓ Preferenci komunikacji</li>
+        </ul>
+
+        <div style="margin-top: 40px; padding: 20px; background: #f5f5f5; border-radius: 2px;">
+          <p style="font-weight: 600; margin-top: 0;">Testowe dane logowania:</p>
+          <p style="font-size: 0.9rem; color: var(--text-light); margin: 0;">
+            Email: <strong>demo@maison.com</strong><br>
+            Hasło: <strong>demo123</strong>
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Obsługa Klienta</h4>
+          <ul>
+            <li><a href="faq.html">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Polityka</h4>
+          <ul>
+            <li><a href="privacy.html">Prywatność</a></li>
+            <li><a href="terms.html">Regulamin</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 MAISON Luxury.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="shop.js"></script>
+  <script>
+    document.querySelector('[data-login-form]')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = e.target.querySelector('[name="email"]').value;
+      
+      const user = { email, name: email.split('@')[0] };
+      localStorage.setItem('maison-user', JSON.stringify(user));
+      
+      alert(`Zalogowano jako ${user.name}`);
+      window.location.href = 'account.html';
+    });
+  </script>
+</body>
+</html>
