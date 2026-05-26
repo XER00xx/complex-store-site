@@ -61,6 +61,6 @@ The site is static and can be deployed to any static hosting (GitHub Pages, Netl
 
 Author and license
 
-- Author: (add your name)
+- Author: Marcin Skorzak
 - License: No formal license included — feel free to use and modify. Add a license or attribution if desired.
 
